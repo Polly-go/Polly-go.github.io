@@ -1,0 +1,14 @@
+title: "Polly's Digital Garden"
+description: "A space to learn, think, and grow. 一个持续学习、思考与生长的空间。"
+url: "https://polly-go.github.io"
+baseurl: ""
+
+markdown: kramdown
+permalink: /posts/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
