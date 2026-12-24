@@ -1,0 +1,27 @@
+---
+layout: default
+---
+
+<section class="page-intro">
+  <p class="eyebrow">EXPLORE / 探索</p>
+  <h1>{{ page.title }}</h1>
+  <p class="subtitle">{{ page.description }}</p>
+</section>
+
+<section class="post-list">
+  {% assign category_posts = site.posts | where_exp: "post", "post.categories contains page.category" | sort: "date" | reverse %}
+
+  {% for post in category_posts %}
+    <article class="post-card">
+      <p class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</p>
+      <h2>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </h2>
+      {% if post.excerpt %}
+        <p>{{ post.excerpt | strip_html | truncate: 180 }}</p>
+      {% endif %}
+    </article>
+  {% else %}
+    <p class="empty-state">文章正在整理中，Coming soon.</p>
+  {% endfor %}
+</section>
