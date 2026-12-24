@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Polly's Journal</title>
+
+  <style>
+    /* 全局基础设置 */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 50px 30px;
+      font-family: Arial, "Noto Sans SC", sans-serif;
+      color: #333;
+      background: #faf9f6;
+      line-height: 1.8;
+    }
+
+    /* 顶部导航 */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      margin-left: 20px;
+      color: #666;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    /* 首页介绍 */
+    .intro {
+      padding: 90px 0 75px;
+    }
+
+    .intro h1 {
+      font-size: 42px;
+      line-height: 1.35;
+      font-weight: 500;
+      max-width: 700px;
+    }
+
+    .intro p {
+      color: #777;
+      font-size: 17px;
+    }
+
+    .intro .sub {
+      color: #9a8069;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    /* 分类区域 */
+    .section-title {
+      font-size: 13px;
+      color: #999;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .category {
+      padding: 30px 0;
+      border-top: 1px solid #ddd;
+    }
+
+    .category h2 {
+      font-size: 25px;
+      font-weight: 500;
+      color: #526b60;
+    }
+
+    .category p {
+      color: #888;
+      font-size: 14px;
+    }
+
+    .category a {
+      color: #526b60;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .category a:hover {
+      text-decoration: underline;
+    }
+
+    /* 页脚 */
+    footer {
+      margin-top: 70px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+      color: #999;
+      font-size: 13px;
+    }
+
+    /* 手机屏幕适配 */
+    @media (max-width: 600px) {
+      body {
+        padding: 30px 20px;
+      }
+
+      .intro {
+        padding: 60px 0;
+      }
+
+      .intro h1 {
+        font-size: 32px;
+      }
+
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav a {
+        margin-left: 0;
+        margin-right: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 顶部导航 -->
+  <header>
+    <div class="logo">Polly's Journal.</div>
+
+    <nav>
+      <a href="#english">English</a>
+      <a href="#psychology">Psychology</a>
+      <a href="#reading">Writing</a>
+    </nav>
+  </header>
+
+  <!-- 首页介绍 -->
+  <main>
+
+    <section class="intro">
+      <p class="sub">LEARNING · EXPLORING · WRITING</p>
+
+      <h1>
+        A space for learning<br>
+        and thinking.
+      </h1>
+
+      <p>
+        记录知识，探索内心，表达思想。
+      </p>
+    </section>
+
+    <!-- 三个主要内容分类 -->
+    <section id="categories">
+
+      <p class="section-title">EXPLORE MY JOURNAL</p>
+
+      <article class="category" id="english">
+        <h2>01. English Learning</h2>
+        <p>Language · Pronunciation · Vocabulary · Communication</p>
+        <a href="english.html">Explore English →</a>
+      </article>
+
+      <article class="category" id="psychology">
+        <h2>02. Psychology Exploration</h2>
+        <p>Self-awareness · Emotion · Relationships · Psychology</p>
+        <a href="psychology.html">Explore Psychology →</a>
+      </article>
+
+      <article class="category" id="reading">
+        <h2>03. Reading & Writing</h2>
+        <p>Book Notes · Reflections · Essays · Ideas</p>
+        <a href="reading.html">Explore Writing →</a>
+      </article>
+
+    </section>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>© 2026 Polly's Journal.</p>
+    <p>A personal space for learning and thinking.</p>
+  </footer>
+
+</body>
+</html>
