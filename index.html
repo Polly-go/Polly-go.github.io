@@ -1,9 +1,11 @@
+
 ---
 layout: default
 title: Home
 ---
 
 <section class="hero">
+
   <p class="eyebrow">WELCOME TO MY DIGITAL GARDEN</p>
 
   <h1>A space to learn,<br>think, and grow.</h1>
@@ -11,9 +13,11 @@ title: Home
   <p class="subtitle">
     一个持续学习、思考与生长的个人空间。
   </p>
+
 </section>
 
 <section class="section">
+
   <h2 class="section-title">About Me · 关于我</h2>
 
   <p>
@@ -26,35 +30,44 @@ title: Home
     我在这里记录英语学习、心理探索、阅读与写作。
     相信持续学习、独立思考，也相信每个人都有自己的生长节奏。
   </p>
+
 </section>
 
 <section class="section">
+
   <h2 class="section-title">Explore · 探索领域</h2>
 
   <div class="category-grid">
+
     <a class="category-card" href="{{ '/english.html' | relative_url }}">
       <h3>English</h3>
       <p>Language learning · 英语学习</p>
     </a>
 
-    <a class="category-card" href="{{ '/psychology.html' | relative_url }}">
+    <a class="category-card" href="{{ '/psychology/' | relative_url }}">
       <h3>Psychology</h3>
       <p>Self & human nature · 心理探索</p>
     </a>
 
-    <a class="category-card" href="{{ '/reading.html' | relative_url }}">
+    <a class="category-card" href="{{ '/reading/' | relative_url }}">
       <h3>Reading & Writing</h3>
       <p>Books and reflections · 阅读与写作</p>
     </a>
+
   </div>
+
 </section>
 
 <section class="section">
+
   <h2 class="section-title">Latest Notes · 最近更新</h2>
 
   <div class="post-list">
+
     {% for post in site.posts limit:5 %}
+
       <article class="post-card">
+
         <p class="post-meta">
           {{ post.date | date: "%Y-%m-%d" }} ·
           {{ post.categories | join: ", " }}
@@ -65,20 +78,28 @@ title: Home
         </h2>
 
         <p>{{ post.excerpt | strip_html | truncate: 150 }}</p>
+
       </article>
+
     {% else %}
+
       <p class="empty-state">
         New notes will appear here. 新文章将在这里出现。
       </p>
+
     {% endfor %}
+
   </div>
+
 </section>
 
 <section class="section">
+
   <h2 class="section-title">A Thought to Keep · 留下一句话</h2>
 
   <div class="quote-card">
     Stay curious, stay open, and keep growing.
     <p>保持好奇，保持开放，持续生长。</p>
   </div>
+
 </section>
