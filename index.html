@@ -1,205 +1,84 @@
+---
+layout: default
+title: Home
+---
 
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<section class="hero">
+  <p class="eyebrow">WELCOME TO MY DIGITAL GARDEN</p>
 
-  <title>Polly's Journal</title>
+  <h1>A space to learn,<br>think, and grow.</h1>
 
-  <style>
-    /* 全局基础设置 */
-    * {
-      box-sizing: border-box;
-    }
+  <p class="subtitle">
+    一个持续学习、思考与生长的个人空间。
+  </p>
+</section>
 
-    body {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 50px 30px;
-      font-family: Arial, "Noto Sans SC", sans-serif;
-      color: #333;
-      background: #faf9f6;
-      line-height: 1.8;
-    }
+<section class="section">
+  <h2 class="section-title">About Me · 关于我</h2>
 
-    /* 顶部导航 */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 20px;
-    }
+  <p>
+    Hello, I'm Polly.
+    This is my personal space for learning, exploring ideas,
+    and documenting my thoughts.
+  </p>
 
-    .logo {
-      font-size: 25px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
+  <p>
+    我在这里记录英语学习、心理探索、阅读与写作。
+    相信持续学习、独立思考，也相信每个人都有自己的生长节奏。
+  </p>
+</section>
 
-    nav a {
-      margin-left: 20px;
-      color: #666;
-      text-decoration: none;
-      font-size: 14px;
-    }
+<section class="section">
+  <h2 class="section-title">Explore · 探索领域</h2>
 
-    /* 首页介绍 */
-    .intro {
-      padding: 90px 0 75px;
-    }
+  <div class="category-grid">
+    <a class="category-card" href="{{ '/english.html' | relative_url }}">
+      <h3>English</h3>
+      <p>Language learning · 英语学习</p>
+    </a>
 
-    .intro h1 {
-      font-size: 42px;
-      line-height: 1.35;
-      font-weight: 500;
-      max-width: 700px;
-    }
+    <a class="category-card" href="{{ '/psychology.html' | relative_url }}">
+      <h3>Psychology</h3>
+      <p>Self & human nature · 心理探索</p>
+    </a>
 
-    .intro p {
-      color: #777;
-      font-size: 17px;
-    }
+    <a class="category-card" href="{{ '/reading.html' | relative_url }}">
+      <h3>Reading & Writing</h3>
+      <p>Books and reflections · 阅读与写作</p>
+    </a>
+  </div>
+</section>
 
-    .intro .sub {
-      color: #9a8069;
-      font-size: 13px;
-      letter-spacing: 2px;
-    }
+<section class="section">
+  <h2 class="section-title">Latest Notes · 最近更新</h2>
 
-    /* 分类区域 */
-    .section-title {
-      font-size: 13px;
-      color: #999;
-      letter-spacing: 2px;
-      margin-bottom: 20px;
-    }
+  <div class="post-list">
+    {% for post in site.posts limit:5 %}
+      <article class="post-card">
+        <p class="post-meta">
+          {{ post.date | date: "%Y-%m-%d" }} ·
+          {{ post.categories | join: ", " }}
+        </p>
 
-    .category {
-      padding: 30px 0;
-      border-top: 1px solid #ddd;
-    }
+        <h2>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </h2>
 
-    .category h2 {
-      font-size: 25px;
-      font-weight: 500;
-      color: #526b60;
-    }
-
-    .category p {
-      color: #888;
-      font-size: 14px;
-    }
-
-    .category a {
-      color: #526b60;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    .category a:hover {
-      text-decoration: underline;
-    }
-
-    /* 页脚 */
-    footer {
-      margin-top: 70px;
-      padding-top: 20px;
-      border-top: 1px solid #ddd;
-      color: #999;
-      font-size: 13px;
-    }
-
-    /* 手机屏幕适配 */
-    @media (max-width: 600px) {
-      body {
-        padding: 30px 20px;
-      }
-
-      .intro {
-        padding: 60px 0;
-      }
-
-      .intro h1 {
-        font-size: 32px;
-      }
-
-      header {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      nav a {
-        margin-left: 0;
-        margin-right: 15px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <!-- 顶部导航 -->
-  <header>
-    <div class="logo">Polly's Journal.</div>
-
-    <nav>
-      <a href="#english">English</a>
-      <a href="#psychology">Psychology</a>
-      <a href="#reading">Writing</a>
-    </nav>
-  </header>
-
-  <!-- 首页介绍 -->
-  <main>
-
-    <section class="intro">
-      <p class="sub">LEARNING · EXPLORING · WRITING</p>
-
-      <h1>
-        A space for learning<br>
-        and thinking.
-      </h1>
-
-      <p>
-        记录知识，探索内心，表达思想。
+        <p>{{ post.excerpt | strip_html | truncate: 150 }}</p>
+      </article>
+    {% else %}
+      <p class="empty-state">
+        New notes will appear here. 新文章将在这里出现。
       </p>
-    </section>
+    {% endfor %}
+  </div>
+</section>
 
-    <!-- 三个主要内容分类 -->
-    <section id="categories">
+<section class="section">
+  <h2 class="section-title">A Thought to Keep · 留下一句话</h2>
 
-      <p class="section-title">EXPLORE MY JOURNAL</p>
-
-      <article class="category" id="english">
-        <h2>01. English Learning</h2>
-        <p>Language · Pronunciation · Vocabulary · Communication</p>
-        <a href="english.html">Explore English →</a>
-      </article>
-
-      <article class="category" id="psychology">
-        <h2>02. Psychology Exploration</h2>
-        <p>Self-awareness · Emotion · Relationships · Psychology</p>
-        <a href="psychology.html">Explore Psychology →</a>
-      </article>
-
-      <article class="category" id="reading">
-        <h2>03. Reading & Writing</h2>
-        <p>Book Notes · Reflections · Essays · Ideas</p>
-        <a href="reading.html">Explore Writing →</a>
-      </article>
-
-    </section>
-
-  </main>
-
-  <!-- 页脚 -->
-  <footer>
-    <p>© 2026 Polly's Journal.</p>
-    <p>A personal space for learning and thinking.</p>
-  </footer>
-
-</body>
-</html>
+  <div class="quote-card">
+    Stay curious, stay open, and keep growing.
+    <p>保持好奇，保持开放，持续生长。</p>
+  </div>
+</section>
