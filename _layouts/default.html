@@ -1,20 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{{ site.description }}">
-  <title>{{ page.title | default: site.title }} · {{ site.title }}</title>
+
+  <title>{{ page.title }} | Polly's Digital Garden</title>
+
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 
 <body>
+
+  <!-- Navigation -->
   <header class="site-header">
-    <a class="site-logo" href="{{ '/' | relative_url }}">
-      Polly's Digital Garden
+    <a class="logo" href="{{ '/' | relative_url }}">
+      Polly's Garden<span>.</span>
     </a>
 
-    <nav class="site-nav">
+    <nav>
       <a href="{{ '/' | relative_url }}">Home</a>
       <a href="{{ '/english.html' | relative_url }}">English</a>
       <a href="{{ '/psychology.html' | relative_url }}">Psychology</a>
@@ -22,13 +26,15 @@
     </nav>
   </header>
 
+  <!-- Main Content -->
   <main class="container">
     {{ content }}
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    <p>Made with curiosity and care.</p>
-    <p>持续学习，独立思考，慢慢生长。</p>
+    <p>© 2026 Polly · Keep learning, keep growing.</p>
   </footer>
+
 </body>
 </html>
