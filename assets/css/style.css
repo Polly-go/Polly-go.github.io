@@ -1,11 +1,14 @@
 
 :root {
-  --bg: #f7f5f0;
-  --paper: #fffefa;
-  --text: #33352f;
-  --muted: #85877e;
-  --accent: #78866b;
-  --line: #e8e5dc;
+  --bg: #F4F5EF;
+  --paper: #FFFEFA;
+  --text: #33352F;
+  --muted: #7F8878;
+  --accent: #78866B;
+  --line: #E1E6DA;
+
+  --green-light: #E5EBDD;
+  --green-dark: #53664B;
 }
 
 * {
